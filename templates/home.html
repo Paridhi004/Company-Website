@@ -1,0 +1,15 @@
+<!--	templates/home.html	-->
+{% extends 'base.html' %} <!-- This tells Django that this template extends the base.html template -->
+
+{% block content %} <!-- This is the block named content where the content of the child templates will be rendered -->
+<h1>Company	Homepage</h1>
+<p>The	current	date and	time is:	{%	now	"jS F Y H:i"%}</p>
+<p>There are {{	inventory_list|length}}	items	of	inventory.</p>
+<ul>
+    {%	for	item in	inventory_list	%}
+    <li>{{	item }}</li>
+    {%	endfor	%}
+</ul>
+<p>{{	greeting|title	}}</p>
+{%	comment	%}Add more content	here!{%	endcomment	%}
+{% endblock content %}
